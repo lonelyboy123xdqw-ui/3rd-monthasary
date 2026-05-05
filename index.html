@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Chokie | Eternity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,400&family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Darker, Highly Recognizable Rainbow Palette */
+            --rb-1: #4b0082; /* Indigo */
+            --rb-2: #00008b; /* Dark Blue */
+            --rb-3: #006400; /* Dark Green */
+            --rb-4: #b8860b; /* Dark Gold */
+            --rb-5: #8b0000; /* Dark Red */
+            
+            --neon-base: #ffffff;
+            --neon-glow: #b388ff; /* Lavender Neon */
+            --glass-bg: rgba(0, 0, 0, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            margin: 0;
+            font-family: 'Quicksand', sans-serif; 
+            overflow: hidden;
+            height: 100vh;
+            background: linear-gradient(-45deg, var(--rb-1), var(--rb-2), var(--rb-3), var(--rb-4), var(--rb-5));
+            background-size: 400% 400%;
+            animation: deepRainbow 15s ease infinite;
+        }
+
+        /* Cinematic Dark Overlay to keep it pleasant */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes deepRainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- DARK NEON GLITTER TEXT --- */
+        .neon-glitter {
+            color: var(--neon-base);
+            text-shadow: 
+                0 0 7px #fff,
+                0 0 15px var(--neon-glow),
+                0 0 25px var(--neon-glow),
+                0 0 35px var(--neon-glow);
+            animation: glitterEffect 1.5s infinite alternate;
+            font-weight: 600;
+        }
+
+        @keyframes glitterEffect {
+            0% { opacity: 0.9; text-shadow: 0 0 10px var(--neon-glow), 0 0 20px var(--neon-glow); }
+            100% { opacity: 1; text-shadow: 0 0 15px var(--neon-glow), 0 0 30px #ff00ff, 0 0 40px var(--neon-glow); }
+        }
+
+        /* --- INTRO --- */
+        #portal {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 1.5s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .heart-btn {
+            width: 110px;
+            height: 110px;
+            background: var(--neon-glow);
+            clip-path: path('M50 90S5 65 5 35 20 10 35 10c10 0 15 5 15 5s5-5 15-5c15 0 30 15 30 25 0 30-45 55-45 55z');
+            cursor: pointer;
+            animation: pulse 1.2s infinite;
+            box-shadow: 0 0 40px var(--neon-glow);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* --- SCROLLER --- */
+        #main-wrapper {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            display: none;
+            scrollbar-width: none;
+        }
+        #main-wrapper::-webkit-scrollbar { display: none; }
+
+        section {
+            min-height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- GLASS TILES --- */
+        .glass-tile {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 40px;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: calc(2.2rem + 1vw); 
+            margin-bottom: 15px; 
+            letter-spacing: 2px;
+        }
+
+        .handwritten { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: calc(1.8rem + 1vw); 
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* --- TIMER --- */
+        .timer-row { 
+            display: flex; 
+            justify-content: center; 
+            gap: 15px; 
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        .unit {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 20px;
+            min-width: 80px;
+            border: 1px solid var(--neon-glow);
+        }
+        .val { font-family: 'Playfair Display'; font-size: 2.2rem; display: block; color: #fff; }
+        .label { font-size: 0.7rem; text-transform: uppercase; color: var(--neon-glow); font-weight: 600; }
+
+        /* --- SPEECH BOX --- */
+        .speech-box {
+            text-align: left;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            min-height: 380px;
+        }
+        .highlight { color: #fff; font-weight: 800; text-decoration: underline wavy var(--neon-glow); }
+
+        /* --- ERASER --- */
+        #eraser-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 25px;
+            overflow: hidden;
+            margin: 20px 0;
+            touch-action: none;
+        }
+        #eraser-canvas { position: absolute; inset: 0; z-index: 2; cursor: crosshair; }
+        .hidden-vow {
+            position: absolute; inset: 0; 
+            background: #1a0033;
+            display: flex; align-items: center; justify-content: center;
+            padding: 30px; font-style: italic; font-size: 1.2rem; z-index: 1;
+            color: #fff; text-align: center; line-height: 1.6;
+        }
+
+        /* --- INTERACTIVE SAFETY --- */
+        .safety-btns { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+            margin-top: 20px; 
+        }
+        .s-btn {
+            background: transparent;
+            color: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            border: 1px solid var(--neon-glow);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .s-btn:active { background: var(--neon-glow); }
+
+        #safety-output {
+            margin-top: 25px;
+            font-style: italic;
+            font-weight: 400;
+            min-height: 60px;
+            font-size: 1.1rem;
+        }
+
+        /* --- MOBILE --- */
+        @media (max-width: 600px) {
+            .glass-tile { padding: 25px; }
+            h1 { font-size: 2rem; }
+            .speech-box { font-size: 1.05rem; }
+            .unit { min-width: 70px; }
+            .safety-btns { grid-template-columns: 1fr; }
+        }
+
+        audio { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="audio" loop>
+        <source src="song1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="portal">
+        <h2 class="neon-glitter" style="font-family: 'Playfair Display'; margin-bottom: 20px; letter-spacing: 5px;">3 MONTHS OF US</h2>
+        <div class="heart-btn" onclick="startApp()"></div>
+        <p style="color: #fff; margin-top: 30px; letter-spacing: 8px; opacity: 0.6; font-size: 0.7rem;">CHOKIE x PRIYANSHU</p>
+    </div>
+
+    <div id="main-wrapper">
+        <!-- Section 1 -->
+        <section>
+            <div class="glass-tile">
+                <span class="handwritten neon-glitter">Our Journey...</span>
+                <h1 class="neon-glitter">THE ETERNITY CLOCK</h1>
+                <div class="timer-row">
+                    <div class="unit"><span class="val" id="d">00</span><span class="label">Days</span></div>
+                    <div class="unit"><span class="val" id="h">00</span><span class="label">Hours</span></div>
+                    <div class="unit"><span class="val" id="m">00</span><span class="label">Mins</span></div>
+                    <div class="unit"><span class="val" id="s">00</span><span class="label">Secs</span></div>
+                </div>
+                <p class="neon-glitter" style="font-size: 0.9rem;">Counting every heartbeat since February 6th, 2026.</p>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section>
+            <div class="glass-tile">
+                <h1 class="neon-glitter">MY WARRIOR HERO</h1>
+                <div class="speech-box neon-glitter" id="speech-target"></div>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section>
+            <div class="glass-tile">
+                <h1 class="neon-glitter">SAFE HARBOR</h1>
+                <p class="neon-glitter" style="font-size: 0.95rem; margin-bottom: 15px;">Wipe away the shadows to see my vow.</p>
+                <div id="eraser-container">
+                    <div class="hidden-vow">
+                        "Chokie, baby, I am your sanctuary. You carried me when the world was too heavy for me to breathe. You stood in front of me as my shield. Now, please, let me be yours. You are allowed to be tired. You are allowed to be vulnerable. You are home now with Priyanshu."
+                    </div>
+                    <canvas id="eraser-canvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section>
+            <div class="glass-tile">
+                <h1 class="neon-glitter">THE MISSING RITUAL</h1>
+                <p class="neon-glitter" style="text-align: left; font-weight: 300;">
+                    Baby, the last 2 nights felt different. For 3 months, we ended every single night with a <span class="highlight">'mwaa'</span> and <span class="highlight">'I love you'</span>. I missed that tiny piece of our world more than words can say.
+                </p>
+                <div class="safety-btns">
+                    <div class="s-btn" onclick="safety('Even if it is a tiny headache or a small bad thought, tell me. I am your sanctuary.')">Small Worries</div>
+                    <div class="s-btn" onclick="safety('I missed our nightly mwaas, but I love you through the silence too. Please tell me if you are okay.')">About the last 2 days</div>
+                </div>
+                <div id="safety-output" class="neon-glitter"></div>
+            </div>
+        </section>
+
+        <!-- Section 5 -->
+        <section>
+            <div class="glass-tile">
+                <span class="handwritten neon-glitter">Happy 3rd Monthsary</span>
+                <h1 class="neon-glitter">PRIYANSHU ❤️ CHOKIE</h1>
+                <p class="neon-glitter">Loyal. Honest. Caring. Understanding. <br> My Absolute Everything.</p>
+                <div style="margin-top: 30px; font-size: 0.7rem; opacity: 0.8; font-weight: 600; color: #fff;">
+                    06.02.2026 — FOREVER
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function startApp() {
+            document.getElementById('portal').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('portal').style.display = 'none';
+                document.getElementById('main-wrapper').style.display = 'block';
+                document.getElementById('audio').play().catch(e => console.log("Music blocked"));
+                initTimer();
+                initSpeech();
+                initEraser();
+            }, 1000);
+        }
+
+        function initTimer() {
+            const start = new Date('2026-02-06T00:00:00').getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const d = now - start;
+                document.getElementById('d').innerText = Math.floor(d / 86400000);
+                document.getElementById('h').innerText = Math.floor((d % 86400000) / 3600000);
+                document.getElementById('m').innerText = Math.floor((d % 3600000) / 60000);
+                document.getElementById('s').innerText = Math.floor((d % 60000) / 1000);
+            }, 1000);
+        }
+
+        const lines = [
+            "Baby, you have carried me in times when...",
+            "If you were not there, I would <span class='highlight'>literally not be alive</span> today.",
+            "In the hardest moments, the hardest conditions...",
+            "You always stood right beside me—infact,",
+            "<span class='highlight'>right in front of me</span>.",
+            "You carried me on your back like a <span class='highlight'>Warrior</span>...",
+            "And you loved me like a <span class='highlight'>Gentle Mother</span>.",
+            "I know your past BF taught you to hide your fear.",
+            "But Chokie... you are safe now.",
+            "I noticed the silence. I noticed the missing mwaas.",
+            "But I am right here. Always. Forever."
+        ];
+        let idx = 0;
+        function initSpeech() {
+            const target = document.getElementById('speech-target');
+            if (idx < lines.length) {
+                const p = document.createElement('p');
+                p.innerHTML = lines[idx];
+                p.style.opacity = '0';
+                p.style.transition = '1.5s';
+                p.style.marginBottom = '15px';
+                target.appendChild(p);
+                setTimeout(() => { p.style.opacity = '1'; idx++; setTimeout(initSpeech, 3000); }, 100);
+            }
+        }
+
+        function initEraser() {
+            const cvs = document.getElementById('eraser-canvas');
+            const ctx = cvs.getContext('2d');
+            const box = document.getElementById('eraser-container');
+            cvs.width = box.offsetWidth; cvs.height = box.offsetHeight;
+            ctx.fillStyle = '#1a0033'; ctx.fillRect(0,0,cvs.width, cvs.height);
+            ctx.globalCompositeOperation = 'destination-out';
+
+            function getPos(e) {
+                const rect = cvs.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            }
+            function scratch(e) {
+                const pos = getPos(e);
+                ctx.beginPath(); ctx.arc(pos.x, pos.y, 40, 0, Math.PI * 2); ctx.fill();
+            }
+            cvs.addEventListener('mousemove', scratch);
+            cvs.addEventListener('touchmove', (e) => { e.preventDefault(); scratch(e); }, {passive: false});
+        }
+
+        function safety(msg) {
+            const out = document.getElementById('safety-output');
+            out.style.opacity = 0;
+            setTimeout(() => { out.innerText = msg; out.style.opacity = 1; }, 300);
+        }
+
+        window.addEventListener('resize', () => {
+            const cvs = document.getElementById('eraser-canvas');
+            const box = document.getElementById('eraser-container');
+            if(cvs && box) {
+                cvs.width = box.offsetWidth; cvs.height = box.offsetHeight;
+                const ctx = cvs.getContext('2d');
+                ctx.fillStyle = '#1a0033'; ctx.fillRect(0,0,cvs.width, cvs.height);
+            }
+        });
+    </script>
+</body>
+</html>
